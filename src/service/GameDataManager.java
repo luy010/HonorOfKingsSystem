@@ -89,9 +89,73 @@ public class GameDataManager {
             System.err.println("Failed to save data: " + e.getMessage());
         }
     }
+        // ========== Player CRUD ==========
+    public void addPlayer(Player p) { 
+        players.put(p.getId(), p); 
+        saveData();   // 每次添加后自动保存到 CSV
+    }
+    public void removePlayer(String id) { 
+        players.remove(id); 
+        saveData(); 
+    }
+    public void updatePlayer(Player p) { 
+        players.put(p.getId(), p); 
+        saveData(); 
+    }
 
-    // ===== Basic CRUD examples (to be expanded) =====
-    public void addPlayer(Player p) { players.put(p.getId(), p); }
-    public void removePlayer(String id) { players.remove(id); }
-    public void updatePlayer(Player p) { players.put(p.getId(), p); }
+    // ========== Hero CRUD ==========
+    public void addHero(Hero h) { 
+        heroes.put(h.getHeroId(), h); 
+        saveData(); 
+    }
+    public void removeHero(String heroId) { 
+        heroes.remove(heroId); 
+        saveData(); 
+    }
+    public void updateHero(Hero h) { 
+        heroes.put(h.getHeroId(), h); 
+        saveData(); 
+    }
+
+    // ========== Equipment CRUD ==========
+    public void addEquipment(Equipment e) { 
+        equipments.put(e.getEquipId(), e); 
+        saveData(); 
+    }
+    public void removeEquipment(String equipId) { 
+        equipments.remove(equipId); 
+        saveData(); 
+    }
+    public void updateEquipment(Equipment e) { 
+        equipments.put(e.getEquipId(), e); 
+        saveData(); 
+    }
+
+    // ========== Team CRUD ==========
+    public void addTeam(Team t) { 
+        teams.put(t.getTeamId(), t); 
+        saveData(); 
+    }
+    public void removeTeam(String teamId) { 
+        teams.remove(teamId); 
+        saveData(); 
+    }
+    public void updateTeam(Team t) { 
+        teams.put(t.getTeamId(), t); 
+        saveData(); 
+    }
+
+    // ========== MatchRecord CRUD ==========
+    public void addMatch(MatchRecord m) { 
+        matches.put(m.getMatchId(), m); 
+        saveData(); 
+    }
+    public void removeMatch(String matchId) { 
+        matches.remove(matchId); 
+        saveData(); 
+    }
+    public void updateMatch(MatchRecord m) { 
+        matches.put(m.getMatchId(), m); 
+        saveData(); 
+    }
 }

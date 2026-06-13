@@ -1,0 +1,97 @@
+package service;
+
+import model.*;
+import util.DataInitializer;
+import java.util.*;
+
+public class GameDataManager {
+    private static GameDataManager instance;
+    private Map<String, Player> players;
+    private Map<String, Admin> admins;
+    private Map<String, Hero> heroes;
+    private Map<String, Equipment> equipments;
+    private Map<String, Team> teams;
+    private Map<String, MatchRecord> matches;
+    private Player currentPlayer;
+    private Admin currentAdmin;
+
+    private GameDataManager() {
+        players = new HashMap<>();
+        admins = new HashMap<>();
+        heroes = new HashMap<>();
+        equipments = new HashMap<>();
+        teams = new HashMap<>();
+        matches = new HashMap<>();
+    }
+
+    public static GameDataManager getInstance() {
+        if (instance == null) {
+            instance = new GameDataManager();
+        }
+        return instance;
+    }
+
+    // ===== Setter methods for loading (used by FileStorageService) =====
+    public void setPlayers(Map<String, Player> players) { this.players = players; }
+    public void setAdmins(Map<String, Admin> admins) { this.admins = admins; }
+    public void setHeroes(Map<String, Hero> heroes) { this.heroes = heroes; }
+    public void setEquipments(Map<String, Equipment> equipments) { this.equipments = equipments; }
+    public void setTeams(Map<String, Team> teams) { this.teams = teams; }
+    public void setMatches(Map<String, MatchRecord> matches) { this.matches = matches; }
+
+    // ===== Getters =====
+    public Map<String, Player> getPlayers() { return players; }
+    public Map<String, Admin> getAdmins() { return admins; }
+    public Map<String, Hero> getHeroes() { return heroes; }
+    public Map<String, Equipment> getEquipments() { return equipments; }
+    public Map<String, Team> getTeams() { return teams; }
+    public Map<String, MatchRecord> getMatches() { return matches; }
+
+    public Player getCurrentPlayer() { return currentPlayer; }
+    public void setCurrentPlayer(Player p) { this.currentPlayer = p; }
+    public Admin getCurrentAdmin() { return currentAdmin; }
+    public void setCurrentAdmin(Admin a) { this.currentAdmin = a; }
+
+    // ===== Initialize with file persistence =====
+    public void initData() {
+        FileStorageService storage = new FileStorageService();
+        if (storage.loadAllData(this)) {
+            System.out.println("Data loaded from CSV files.");
+        } else {
+            System.out.println("No saved data found. Initializing with default dataset...");
+            // Use DataInitializer
+            List<Hero> heroList = DataInitializer.initHeroes();
+            for (Hero h : heroList) heroes.put(h.getHeroId(), h);
+            List<Equipment> equipList = DataInitializer.initEquipment();
+            for (Equipment e : equipList) equipments.put(e.getEquipId(), e);
+            List<Player> playerList = DataInitializer.initPlayers(heroList);
+            for (Player p : playerList) players.put(p.getId(), p);
+            admins.put("admin", new Admin("admin", "Administrator", "admin123", "Admin"));
+            List<Team> teamList = DataInitializer.initTeams(playerList);
+            for (Team t : teamList) teams.put(t.getTeamId(), t);
+            List<MatchRecord> matchList = DataInitializer.initMatches(teamList, playerList, heroList);
+            for (MatchRecord m : matchList) matches.put(m.getMatchId(), m);
+            // Save the initial data to files
+            try {
+                storage.saveAllData(this);
+                System.out.println("Default data saved to CSV files.");
+            } catch (Exception e) {
+                System.err.println("Failed to save initial data: " + e.getMessage());
+            }
+        }
+    }
+
+    public void saveData() {
+        try {
+            new FileStorageService().saveAllData(this);
+            System.out.println("Data saved successfully.");
+        } catch (Exception e) {
+            System.err.println("Failed to save data: " + e.getMessage());
+        }
+    }
+
+    // ===== Basic CRUD examples (to be expanded) =====
+    public void addPlayer(Player p) { players.put(p.getId(), p); }
+    public void removePlayer(String id) { players.remove(id); }
+    public void updatePlayer(Player p) { players.put(p.getId(), p); }
+}

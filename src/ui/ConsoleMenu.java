@@ -31,19 +31,19 @@ public class ConsoleMenu {
     }
 
     private void showLoginMenu() {
-        System.out.println("\n1. 登录\n2. 退出");
-        System.out.print("请选择: ");
+        System.out.println("\n1. Login\n2. Exit");
+        System.out.print("Choice: ");
         int choice = Integer.parseInt(scanner.nextLine());
         if (choice == 1) {
-            System.out.print("用户名: ");
+            System.out.print("Username: ");
             String username = scanner.nextLine();
-            System.out.print("密码: ");
+            System.out.print("Password: ");
             String password = scanner.nextLine();
             Person user = authService.login(username, password);
             if (user != null) {
-                System.out.println("欢迎, " + user.getName());
+                System.out.println("Welcome, " + user.getName());
             } else {
-                System.out.println("用户名或密码错误");
+                System.out.println("Invalid username or password.");
             }
         } else if (choice == 2) {
             System.exit(0);
@@ -51,16 +51,16 @@ public class ConsoleMenu {
     }
 
     private void showAdminMenu() {
-        System.out.println("\n--- 管理员菜单 ---");
-        System.out.println("1. 查找玩家");
-        System.out.println("2. 队伍概览");
-        System.out.println("3. 英雄详情");
-        System.out.println("4. 装备统计");
-        System.out.println("5. 比赛历史");
-        System.out.println("6. 排行榜");
-        System.out.println("7. 数据管理（预留）");
-        System.out.println("8. 登出");
-        System.out.print("请选择: ");
+        System.out.println("\n--- Admin Menu ---");
+        System.out.println("1. Player Lookup");
+        System.out.println("2. Team Overview");
+        System.out.println("3. Hero Details");
+        System.out.println("4. Equipment Statistics");
+        System.out.println("5. Match History");
+        System.out.println("6. Leaderboard");
+        System.out.println("7. Data Management");
+        System.out.println("8. Logout");
+        System.out.print("Choice: ");
         int choice = Integer.parseInt(scanner.nextLine());
         switch (choice) {
             case 1 -> playerLookup();
@@ -71,9 +71,35 @@ public class ConsoleMenu {
             case 6 -> showLeaderboard();
             case 7 -> showDataManagementMenu();
             case 8 -> authService.logout();
-            default -> System.out.println("无效输入");
+            default -> System.out.println("Invalid choice.");
         }
     }
+
+    private void showPlayerMenu(Player player) {
+        System.out.println("\n--- Player Menu ---");
+        System.out.println("1. View My Info");
+        System.out.println("2. Player Lookup");
+        System.out.println("3. Team Overview");
+        System.out.println("4. Hero Details");
+        System.out.println("5. Equipment Statistics");
+        System.out.println("6. Match History");
+        System.out.println("7. Leaderboard");
+        System.out.println("8. Logout");
+        System.out.print("Choice: ");
+        int choice = Integer.parseInt(scanner.nextLine());
+        switch (choice) {
+            case 1 -> viewMyInfo(player);
+            case 2 -> playerLookup();
+            case 3 -> teamOverview();
+            case 4 -> heroDetails();
+            case 5 -> equipmentStats();
+            case 6 -> matchHistory();
+            case 7 -> showLeaderboard();
+            case 8 -> authService.logout();
+            default -> System.out.println("Invalid choice.");
+        }
+    }
+
     private void showDataManagementMenu() {
         while (true) {
             System.out.println("\n--- Data Management ---");
@@ -96,19 +122,8 @@ public class ConsoleMenu {
             }
         }
     }
-        private void manageHeroes() {
-        System.out.println("Manage Heroes - coming soon.");
-    }
-    private void manageEquipment() {
-        System.out.println("Manage Equipment - coming soon.");
-    }
-    private void manageTeams() {
-        System.out.println("Manage Teams - coming soon.");
-    }
-    private void manageMatches() {
-        System.out.println("Manage Match Records - coming soon.");
-    }
-        private void managePlayers() {
+
+    private void managePlayers() {
         GameDataManager dataManager = GameDataManager.getInstance();
         while (true) {
             System.out.println("\n--- Manage Players ---");
@@ -176,73 +191,61 @@ public class ConsoleMenu {
             }
         }
     }
-    private void showPlayerMenu(Player player) {
-        System.out.println("\n--- 玩家菜单 ---");
-        System.out.println("1. 查看我的信息");
-        System.out.println("2. 查找玩家");
-        System.out.println("3. 队伍概览");
-        System.out.println("4. 英雄详情");
-        System.out.println("5. 装备统计");
-        System.out.println("6. 比赛历史");
-        System.out.println("7. 排行榜");
-        System.out.println("8. 登出");
-        System.out.print("请选择: ");
-        int choice = Integer.parseInt(scanner.nextLine());
-        switch (choice) {
-            case 1 -> viewMyInfo(player);
-            case 2 -> playerLookup();
-            case 3 -> teamOverview();
-            case 4 -> heroDetails();
-            case 5 -> equipmentStats();
-            case 6 -> matchHistory();
-            case 7 -> showLeaderboard();
-            case 8 -> authService.logout();
-            default -> System.out.println("无效输入");
-        }
+
+    private void manageHeroes() {
+        System.out.println("Manage Heroes - coming soon.");
+    }
+    private void manageEquipment() {
+        System.out.println("Manage Equipment - coming soon.");
+    }
+    private void manageTeams() {
+        System.out.println("Manage Teams - coming soon.");
+    }
+    private void manageMatches() {
+        System.out.println("Manage Match Records - coming soon.");
     }
 
-    // ----- 以下为各功能的实现（调用服务层，并负责输出）-----
-
+    // ----- The following methods are for features (no changes needed) -----
     private void playerLookup() {
-        System.out.print("输入玩家姓名: ");
+        System.out.print("Enter player name: ");
         String name = scanner.nextLine();
         Player p = searchService.findPlayerByName(name);
         if (p == null) {
-            System.out.println("未找到该玩家");
+            System.out.println("Player not found.");
             return;
         }
-        System.out.println("ID: " + p.getId() + ", 姓名: " + p.getName() + ", 等级: " + p.getLevel() + ", 胜率: " + p.getWinRate());
-        System.out.println("拥有的英雄:");
+        System.out.println("ID: " + p.getId() + ", Name: " + p.getName() + ", Level: " + p.getLevel() + ", WinRate: " + p.getWinRate());
+        System.out.println("Owned heroes:");
         for (Hero h : p.getOwnedHeroes()) {
             System.out.println("  " + h.getHeroName() + " (" + h.getType().getDisplayName() + ")");
         }
     }
 
     private void teamOverview() {
-        System.out.print("输入队伍ID: ");
+        System.out.print("Enter team ID: ");
         String id = scanner.nextLine();
         Team t = searchService.findTeamByIdOrName(id);
         if (t == null) {
-            System.out.println("未找到该队伍");
+            System.out.println("Team not found.");
             return;
         }
-        System.out.println("队伍ID: " + t.getTeamId() + ", 总比赛数: " + t.getTotalMatches() + ", 胜率: " + t.getWinRate());
-        System.out.println("成员:");
+        System.out.println("Team ID: " + t.getTeamId() + ", Total matches: " + t.getTotalMatches() + ", Win rate: " + t.getWinRate());
+        System.out.println("Members:");
         for (Player p : t.getMembers()) {
-            System.out.println("  " + p.getName() + " (等级 " + p.getLevel() + ")");
+            System.out.println("  " + p.getName() + " (Level " + p.getLevel() + ")");
         }
     }
 
     private void heroDetails() {
-        System.out.print("输入英雄名称: ");
+        System.out.print("Enter hero name: ");
         String name = scanner.nextLine();
         Hero h = searchService.findHeroByName(name);
         if (h == null) {
-            System.out.println("未找到该英雄");
+            System.out.println("Hero not found.");
             return;
         }
-        System.out.println("英雄: " + h.getHeroName() + ", 类型: " + h.getType().getDisplayName() + ", 基础攻击力: " + h.getBaseATK());
-        System.out.println("可适配装备:");
+        System.out.println("Hero: " + h.getHeroName() + ", Type: " + h.getType().getDisplayName() + ", Base ATK: " + h.getBaseATK());
+        System.out.println("Compatible equipment:");
         for (Equipment e : h.getCompatibleEquipment()) {
             System.out.println("  " + e.getEquipName());
         }
@@ -250,42 +253,42 @@ public class ConsoleMenu {
 
     private void equipmentStats() {
         var list = rankingService.getEquipmentRankByUsage();
-        System.out.println("装备使用次数排名:");
+        System.out.println("Equipment rank by usage count:");
         for (Equipment e : list) {
-            System.out.println(e.getEquipName() + " - 使用次数: " + e.getUsageCount());
+            System.out.println(e.getEquipName() + " - usage: " + e.getUsageCount());
         }
     }
 
     private void matchHistory() {
-        System.out.print("输入玩家姓名: ");
+        System.out.print("Enter player name: ");
         String name = scanner.nextLine();
         Player p = searchService.findPlayerByName(name);
         if (p == null) {
-            System.out.println("未找到该玩家");
+            System.out.println("Player not found.");
             return;
         }
         var matches = searchService.getMatchHistory(p, 5);
         if (matches.isEmpty()) {
-            System.out.println("没有比赛记录");
+            System.out.println("No matches found.");
         } else {
             for (MatchRecord m : matches) {
-                System.out.println("比赛 " + m.getMatchId() + " 日期: " + m.getDate() + " 结果: " + m.getResult());
+                System.out.println("Match " + m.getMatchId() + " on " + m.getDate() + " Result: " + m.getResult());
             }
         }
     }
 
     private void showLeaderboard() {
         var top = rankingService.getLeaderboardByWinRate(10);
-        System.out.println("胜率排行前十:");
+        System.out.println("Top 10 players by win rate:");
         int i = 1;
         for (Player p : top) {
-            System.out.println((i++) + ". " + p.getName() + " - 胜率: " + p.getWinRate());
+            System.out.println((i++) + ". " + p.getName() + " - Win rate: " + p.getWinRate());
         }
     }
 
     private void viewMyInfo(Player player) {
-        System.out.println("ID: " + player.getId() + ", 姓名: " + player.getName() + ", 等级: " + player.getLevel() + ", 胜率: " + player.getWinRate());
-        System.out.println("拥有的英雄:");
+        System.out.println("ID: " + player.getId() + ", Name: " + player.getName() + ", Level: " + player.getLevel() + ", WinRate: " + player.getWinRate());
+        System.out.println("Owned heroes:");
         for (Hero h : player.getOwnedHeroes()) {
             System.out.println("  " + h.getHeroName());
         }

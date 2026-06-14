@@ -14,7 +14,7 @@ Goal: Implement all required features with clean OOP, AI assistance evidence, an
 | Hero Details | Search by name, show type, stats, compatible equipment, players who own it |
 | Equipment Statistics | Rank by usage count (times equipped). Tie-break: alphabetically. |
 | Match History | Show last N matches for player/team: opponent, date, result, picked heroes |
-| Leaderboard | Top 10 players by win rate (primary) then level (secondary) |
+| Leaderboard | Top 10 players by win rate (primary) then level (secondary). Rank formula: First sort by win rate descending. If win rates are equal, sort by level descending. |
 | Data Management | Admin CRUD on all entities; Player can edit own basic info |
 | Authentication | Simple username/password login, role-based menu (Admin/Player) |
 

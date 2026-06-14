@@ -1,97 +1,97 @@
 # Honor of Kings Information Management System
 
-基于 Java 的王者荣耀信息管理系统，支持玩家、英雄、装备、战队、比赛记录的管理和查询。
+A Java-based information management system for Honor of Kings, supporting management and querying players, heroes, equipment, teams, and match records.
 
-## 功能特性
+## Features
 
-### 用户系统
-- 登录认证（管理员/玩家）
-- 角色权限控制
+### User System
+- Login authentication (Admin/Player)
+- Role-based access control
 
-### 查询功能
-- **玩家查询** - 按姓名搜索玩家信息
-- **战队概览** - 查看战队成员、平均等级、胜率
-- **英雄详情** - 查看英雄信息和兼容装备
-- **装备统计** - 装备使用次数排名
-- **比赛历史** - 玩家/战队比赛记录
-- **英雄选取率** - 英雄被选取的频率统计
-- **排行榜** - Top 10 玩家排行榜（胜率主排序，等级次排序）
+### Query Features
+- **Player Lookup** - Search players by name
+- **Team Overview** - View team members, average level, win rate
+- **Hero Details** - View hero information and compatible equipment
+- **Equipment Statistics** - Equipment usage count ranking
+- **Match History** - Player/team match records
+- **Hero Pick Rate** - Hero selection frequency statistics
+- **Leaderboard** - Top 10 player ranking (win rate primary, level secondary)
 
-### 管理功能（管理员）
-- **玩家管理** - 增删改查玩家信息
-- **英雄管理** - 增删改查英雄信息
-- **装备管理** - 增删改查装备信息
-- **数据持久化** - CSV 文件存储
+### Management Features (Admin Only)
+- **Player Management** - CRUD operations for players
+- **Hero Management** - CRUD operations for heroes
+- **Equipment Management** - CRUD operations for equipment
+- **Data Persistence** - CSV file storage
 
-## 技术栈
+## Technology Stack
 
-- **Java** - 核心编程语言
-- **OOP** - 面向对象设计（继承、多态、封装）
+- **Java** - Core programming language
+- **OOP** - Object-oriented design (Inheritance, Polymorphism, Encapsulation)
 - **Collections Framework** - HashMap, ArrayList
-- **File I/O** - CSV 数据持久化
-- **Git** - 版本控制
+- **File I/O** - CSV data persistence
+- **Git** - Version control
 
-## 项目结构
+## Project Structure
 
 ```
 HonorOfKingsSystem/
 ├── src/
-│   ├── model/              # 数据模型
-│   │   ├── Person.java     # 抽象基类
-│   │   ├── Player.java     # 玩家类
-│   │   ├── Admin.java      # 管理员类
-│   │   ├── Hero.java       # 英雄类
-│   │   ├── HeroType.java   # 英雄类型枚举
-│   │   ├── Equipment.java  # 装备类
-│   │   ├── Team.java       # 战队类
-│   │   ├── MatchRecord.java # 比赛记录类
-│   │   └── MatchResult.java # 比赛结果枚举
-│   ├── service/            # 业务逻辑
+│   ├── model/              # Data models
+│   │   ├── Person.java     # Abstract base class
+│   │   ├── Player.java   # Player class
+│   │   ├── Admin.java    # Admin class
+│   │   ├── Hero.java       # Hero class
+│   │   ├── HeroType.java   # Hero type enum
+│   │   ├── Equipment.java  # Equipment class
+│   │   ├── Team.java      # Team class
+│   │   ├── MatchRecord.java # Match record class
+│   │   └── MatchResult.java # Match result enum
+│   ├── service/            # Business logic
 │   │   ├── GameDataManager.java
 │   │   ├── AuthenticationService.java
 │   │   ├── SearchService.java
 │   │   ├── RankingService.java
 │   │   └── FileStorageService.java
-│   ├── ui/                 # 用户界面
+│   ├── ui/                 # User interface
 │   │   └── ConsoleMenu.java
-│   ├── util/               # 工具类
+│   ├── util/               # Utilities
 │   │   └── DataInitializer.java
-│   └── Main.java           # 程序入口
-├── data/                   # 数据存储目录
-├── docs/                   # 文档
-├── ai/                     # AI 开发记录
-└── plan.md                 # 项目计划
+│   └── Main.java           # Program entry point
+├── data/                   # Data storage directory
+├── docs/                   # Documentation
+├── ai/                     # AI development records
+└── plan.md                 # Project plan
 ```
 
-## 快速开始
+## Quick Start
 
-### 编译和运行
+### Compile and Run
 
 ```bash
-# 编译
+# Compile
 javac -encoding UTF-8 -d . src/model/*.java src/service/*.java src/util/*.java src/ui/*.java src/Main.java
 
-# 运行
+# Run
 java Main
 ```
 
-### 默认登录账号
+### Default Login Credentials
 
-**管理员：**
-- 用户名：admin
-- 密码：admin123
+**Admin:**
+- Username: admin
+- Password: admin123
 
-**玩家测试账号：**
-- 用户名：P01-P10
-- 密码：pwd1-pwd10
+**Player Test Accounts:**
+- Username: P01-P10
+- Password: pwd1-pwd10
 
-## 核心类设计
+## Core Class Design
 
-### Person (抽象基类)
+### Person (Abstract Base Class)
 - `id`, `name`, `password`, `role`
-- 抽象方法 `login(String inputPassword)`
+- Abstract method `login(String inputPassword)`
 
-### Player (继承 Person)
+### Player (Extends Person)
 - `level`, `winRate`, `ownedHeroes`
 
 ### Hero
@@ -106,29 +106,29 @@ java Main
 ### MatchRecord
 - `matchId`, `teamA`, `teamB`, `date`, `result`, `heroPicks`
 
-## 排行榜规则
+## Leaderboard Rules
 
-**主排序键：** 胜率（降序）
-**次排序键：** 等级（降序）
+**Primary sorting key: Win rate (descending)
+**Secondary sorting key: Level (descending)
 
-当两位玩家胜率相同时，等级高的玩家排名更靠前。
+When two players have the same win rate, the player with the higher level ranks higher.
 
-## 开发文档
+## Development Documentation
 
-- [项目计划](./plan.md) - 详细的项目规划和设计文档
-- [测试用例](./docs/test-cases.md) - 完整的测试记录
-- [AI 开发记录](./ai/) - Prompts、Agent Log、Review、Reflection
+- [Project Plan](./plan.md) - Detailed project planning and design documentation
+- [Test Cases](./docs/test-cases.md) - Complete test records
+- [AI Development Records](./ai/) - Prompts, Agent Log, Review, Reflection
 
-## Git 提交规范
+## Git Commit Convention
 
-- `[AI-Architect]` - 架构设计
-- `[AI-Implementation]` - 代码实现
-- `[AI-Review]` - 代码审查
-- `[Human]` - 人工修改
-- `[Feature]` - 新功能
-- `[Fix]` - 修复
-- `[Docs]` - 文档更新
+- `[AI-Architect]` - Architecture design
+- `[AI-Implementation]` - Code implementation
+- `[AI-Review]` - Code review
+- `[Human]` - Manual modification
+- `[Feature]` - New feature
+- `[Fix]` - Bug fix
+- `[Docs]` - Documentation update
 
-## 许可证
+## License
 
-本项目为课程作业项目。
+This project is a coursework project.

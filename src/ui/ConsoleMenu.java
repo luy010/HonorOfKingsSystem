@@ -36,9 +36,9 @@ public class ConsoleMenu {
         int choice = Integer.parseInt(scanner.nextLine());
         if (choice == 1) {
             System.out.print("Username: ");
-            String username = scanner.nextLine();
+            String username = scanner.nextLine().trim();
             System.out.print("Password: ");
-            String password = scanner.nextLine();
+            String password = scanner.nextLine().trim();
             Person user = authService.login(username, password);
             if (user != null) {
                 System.out.println("Welcome, " + user.getName());
@@ -136,9 +136,10 @@ public class ConsoleMenu {
             int choice = Integer.parseInt(scanner.nextLine());
             switch (choice) {
                 case 1 -> {
-                    System.out.println("\nID\tName\tLevel\tWinRate");
+                    System.out.println("\nID      Name                 Level  WinRate");
+                    System.out.println("--------------------------------------------");
                     for (Player p : dataManager.getPlayers().values()) {
-                        System.out.printf("%s\t%s\t%d\t%.2f%n", 
+                        System.out.printf("%-8s%-20s%-8d%.2f%n", 
                             p.getId(), p.getName(), p.getLevel(), p.getWinRate());
                     }
                 }
@@ -287,10 +288,58 @@ public class ConsoleMenu {
     }
 
     private void viewMyInfo(Player player) {
-        System.out.println("ID: " + player.getId() + ", Name: " + player.getName() + ", Level: " + player.getLevel() + ", WinRate: " + player.getWinRate());
-        System.out.println("Owned heroes:");
-        for (Hero h : player.getOwnedHeroes()) {
-            System.out.println("  " + h.getHeroName());
+        System.out.println("\n--- My Information ---");
+        System.out.println("ID: " + player.getId());
+        System.out.println("Name: " + player.getName());
+        System.out.println("Level: " + player.getLevel());
+        System.out.println("Win Rate: " + player.getWinRate());
+        System.out.println("Password: " + player.getPassword()); 
+        System.out.println("\nDo you want to edit your information? (y/n): ");
+        String answer = scanner.nextLine().trim().toLowerCase();
+        if (answer.equals("y")) {
+            editPlayerInfo(player);
         }
+    }
+      private void editPlayerInfo(Player player) {
+        System.out.println("\n--- Edit Information ---");
+        System.out.println("What do you want to change?");
+        System.out.println("1. Name");
+        System.out.println("2. Password");
+        System.out.println("3. Both");
+        System.out.println("4. Cancel");
+        System.out.print("Choice: ");
+        int choice = Integer.parseInt(scanner.nextLine());
+        switch (choice) {
+            case 1 -> {
+                System.out.print("Enter new name: ");
+                String newName = scanner.nextLine();
+                if (!newName.trim().isEmpty()) {
+                    player.setName(newName);
+                    System.out.println("Name updated.");
+                }
+            }
+            case 2 -> {
+                System.out.print("Enter new password: ");
+                String newPwd = scanner.nextLine();
+                if (!newPwd.trim().isEmpty()) {
+                    player.setPassword(newPwd);
+                    System.out.println("Password updated.");
+                }
+            }
+            case 3 -> {
+                System.out.print("Enter new name: ");
+                String newName = scanner.nextLine();
+                if (!newName.trim().isEmpty()) player.setName(newName);
+                System.out.print("Enter new password: ");
+                String newPwd = scanner.nextLine();
+                if (!newPwd.trim().isEmpty()) player.setPassword(newPwd);
+                System.out.println("Name and password updated.");
+            }
+            case 4 -> { return; }
+            default -> System.out.println("Invalid choice.");
+        }
+        // After editing, save changes to file
+        GameDataManager.getInstance().saveData();
+        System.out.println("Changes saved.");
     }
 }

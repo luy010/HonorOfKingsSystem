@@ -125,13 +125,38 @@ When two players have the same win rate, the player with the higher level ranks 
 
 ## Git Commit Convention
 
+### Commit Prefixes Used
 - `[AI-Architect]` - Architecture design
 - `[AI-Implementation]` - Code implementation
 - `[AI-Review]` - Code review
 - `[Human]` - Manual modification
-- `[Feature]` - New feature
-- `[Fix]` - Bug fix
 - `[Docs]` - Documentation update
+- `[Test]` - Testing
+- `[Feature]` - New feature (old, non-standard)
+- `[Fix]` - Bug fix (old, non-standard)
+
+### Note on Non-Standard Prefixes
+Some earlier commits used [Feature] and [Fix] prefixes. The following commits use standard prefixes:
+
+**[Human] Commits (4):**
+- `f1d8f99` - initialize repository
+- `a11f0b6` - add plan.md
+- `c7d24d1` - add complete and correct model classes
+- `35ea1dc` - fix input exception handling with try-catch
+
+**[AI-Architect] Commits (3):**
+- `d1c2563` - add abstract class Person
+- `e0c1726` - add HeroType enum
+- `2249ea7` - add MatchResult enum
+
+**[AI-Implementation] Commits (3):**
+- `928dbf6` - add random usageCount to equipment
+- `a9716f2` - add hero pick rate ranking, leaderboard secondary sort, complete hero/equipment management
+- `807951c` - complete team/match management, add hero owner list, add pick rate in match history, add validation
+
+**[AI-Review] Commits (2):**
+- `48436e8` - add code review record for delete case sensitivity and usage count issues
+- `d5f9e2c` - add review for missing hero pick rate
 
 ## License
 

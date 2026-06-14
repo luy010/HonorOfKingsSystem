@@ -1,5 +1,4 @@
 package util;
-
 import model.*;
 import java.time.LocalDate;
 import java.util.*;
@@ -27,30 +26,33 @@ public class DataInitializer {
         return heroes;
     }
 
-    public static List<Equipment> initEquipment() {
-        List<Equipment> list = new ArrayList<>();
-        list.add(new Equipment("E01", "Broken Army", 0, 100));
-        list.add(new Equipment("E02", "Endless Blade", 0, 80));
-        list.add(new Equipment("E03", "Trinity Force", 0, 70));
-        list.add(new Equipment("E04", "Shadow Axe", 0, 65));
-        list.add(new Equipment("E05", "Mace of Annihilation", 0, 60));
-        list.add(new Equipment("E06", "Vampire Blade", 0, 50));
-        list.add(new Equipment("E07", "Lightning Dagger", 0, 45));
-        list.add(new Equipment("E08", "Shadow Blade", 0, 45));
-        list.add(new Equipment("E09", "Endless Pain", 0, 55));
-        list.add(new Equipment("E10", "Cursed Blade", 0, 40));
-        list.add(new Equipment("E11", "Icebound Gauntlet", 0, 35));
-        list.add(new Equipment("E12", "Frost Storm", 0, 30));
-        list.add(new Equipment("E13", "Witch's Cloak", 0, 30));
-        list.add(new Equipment("E14", "Ominous Omen", 0, 30));
-        list.add(new Equipment("E15", "Overlord's Armor", 0, 25));
-        list.add(new Equipment("E16", "Guardian's Shelter", 0, 20));
-        list.add(new Equipment("E17", "Lotus Cloak", 0, 30));
-        list.add(new Equipment("E18", "Thornmail", 0, 35));
-        list.add(new Equipment("E19", "Raging Armor", 0, 40));
-        list.add(new Equipment("E20", "Pure Sky", 0, 45));
-        return list;
-    }
+ public static List<Equipment> initEquipment() {
+    List<Equipment> list = new ArrayList<>();
+    Random rand = new Random();  
+    
+    list.add(new Equipment("E01", "Broken Army", rand.nextInt(100) + 1, 100));
+    list.add(new Equipment("E02", "Endless Blade", rand.nextInt(100) + 1, 80));
+    list.add(new Equipment("E03", "Trinity Force", rand.nextInt(100) + 1, 70));
+    list.add(new Equipment("E04", "Shadow Axe", rand.nextInt(100) + 1, 65));
+    list.add(new Equipment("E05", "Mace of Annihilation", rand.nextInt(100) + 1, 60));
+    list.add(new Equipment("E06", "Vampire Blade", rand.nextInt(100) + 1, 50));
+    list.add(new Equipment("E07", "Lightning Dagger", rand.nextInt(100) + 1, 45));
+    list.add(new Equipment("E08", "Shadow Blade", rand.nextInt(100) + 1, 45));
+    list.add(new Equipment("E09", "Endless Pain", rand.nextInt(100) + 1, 55));
+    list.add(new Equipment("E10", "Cursed Blade", rand.nextInt(100) + 1, 40));
+    list.add(new Equipment("E11", "Icebound Gauntlet", rand.nextInt(100) + 1, 35));
+    list.add(new Equipment("E12", "Frost Storm", rand.nextInt(100) + 1, 30));
+    list.add(new Equipment("E13", "Witch's Cloak", rand.nextInt(100) + 1, 30));
+    list.add(new Equipment("E14", "Ominous Omen", rand.nextInt(100) + 1, 30));
+    list.add(new Equipment("E15", "Overlord's Armor", rand.nextInt(100) + 1, 25));
+    list.add(new Equipment("E16", "Guardian's Shelter", rand.nextInt(100) + 1, 20));
+    list.add(new Equipment("E17", "Lotus Cloak", rand.nextInt(100) + 1, 30));
+    list.add(new Equipment("E18", "Thornmail", rand.nextInt(100) + 1, 35));
+    list.add(new Equipment("E19", "Raging Armor", rand.nextInt(100) + 1, 40));
+    list.add(new Equipment("E20", "Pure Sky", rand.nextInt(100) + 1, 45));
+    
+    return list;
+}
 
     public static List<Player> initPlayers(List<Hero> heroes) {
         List<Player> players = new ArrayList<>();

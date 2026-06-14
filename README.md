@@ -69,10 +69,10 @@ HonorOfKingsSystem/
 
 ```bash
 # Compile
-javac -encoding UTF-8 -d . src/model/*.java src/service/*.java src/util/*.java src/ui/*.java src/Main.java
+javac -encoding UTF-8 -d out src/model/*.java src/service/*.java src/util/*.java src/ui/*.java src/Main.java
 
 # Run
-java Main
+java -cp out Main
 ```
 
 ### Default Login Credentials

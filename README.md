@@ -119,6 +119,10 @@ When two players have the same win rate, the player with the higher level ranks 
 - [Test Cases](./docs/test-cases.md) - Complete test records
 - [AI Development Records](./ai/) - Prompts, Agent Log, Review, Reflection
 
+## AI Usage Summary
+
+**Extra Credit - Advanced AI Reflection**: I completed the Advanced AI Reflection by comparing Architect Agent and Implementation Agent on the leaderboard ranking feature. See `ai/reflection.md` for details.
+
 ## Git Commit Convention
 
 - `[AI-Architect]` - Architecture design

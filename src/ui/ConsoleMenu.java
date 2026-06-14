@@ -30,10 +30,31 @@ public class ConsoleMenu {
         }
     }
 
+    private int readInt(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            try {
+                return Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a valid number.");
+            }
+        }
+    }
+
+    private double readDouble(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            try {
+                return Double.parseDouble(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a valid number.");
+            }
+        }
+    }
+
     private void showLoginMenu() {
         System.out.println("\n1. Login\n2. Exit");
-        System.out.print("Choice: ");
-        int choice = Integer.parseInt(scanner.nextLine());
+        int choice = readInt("Choice: ");
         if (choice == 1) {
             System.out.print("Username: ");
             String username = scanner.nextLine().trim();
@@ -60,8 +81,7 @@ public class ConsoleMenu {
         System.out.println("6. Leaderboard");
         System.out.println("7. Data Management");
         System.out.println("8. Logout");
-        System.out.print("Choice: ");
-        int choice = Integer.parseInt(scanner.nextLine());
+        int choice = readInt("Choice: ");
         switch (choice) {
             case 1 -> playerLookup();
             case 2 -> teamOverview();
@@ -85,8 +105,7 @@ public class ConsoleMenu {
         System.out.println("6. Match History");
         System.out.println("7. Leaderboard");
         System.out.println("8. Logout");
-        System.out.print("Choice: ");
-        int choice = Integer.parseInt(scanner.nextLine());
+        int choice = readInt("Choice: ");
         switch (choice) {
             case 1 -> viewMyInfo(player);
             case 2 -> playerLookup();
@@ -109,8 +128,7 @@ public class ConsoleMenu {
             System.out.println("4. Manage Teams");
             System.out.println("5. Manage Match Records");
             System.out.println("6. Back to Admin Menu");
-            System.out.print("Choice: ");
-            int choice = Integer.parseInt(scanner.nextLine());
+            int choice = readInt("Choice: ");
             switch (choice) {
                 case 1 -> managePlayers();
                 case 2 -> manageHeroes();
@@ -132,8 +150,7 @@ public class ConsoleMenu {
             System.out.println("3. Update player");
             System.out.println("4. Delete player");
             System.out.println("5. Back");
-            System.out.print("Choice: ");
-            int choice = Integer.parseInt(scanner.nextLine());
+            int choice = readInt("Choice: ");
             switch (choice) {
                 case 1 -> {
                     System.out.println("\nID      Name                 Level  WinRate");
@@ -150,10 +167,8 @@ public class ConsoleMenu {
                     String name = scanner.nextLine();
                     System.out.print("Enter Password: ");
                     String pwd = scanner.nextLine();
-                    System.out.print("Enter Level (1-30): ");
-                    int level = Integer.parseInt(scanner.nextLine());
-                    System.out.print("Enter Win Rate (0.0-1.0): ");
-                    double wr = Double.parseDouble(scanner.nextLine());
+                    int level = readInt("Enter Level (1-30): ");
+                    double wr = readDouble("Enter Win Rate (0.0-1.0): ");
                     Player newPlayer = new Player(id, name, pwd, "Player", level, wr, new ArrayList<>());
                     dataManager.addPlayer(newPlayer);
                     System.out.println("Player added successfully.");
@@ -174,10 +189,22 @@ public class ConsoleMenu {
                     if (!newPwd.isEmpty()) p.setPassword(newPwd);
                     System.out.print("New Level (0 to keep): ");
                     String levelStr = scanner.nextLine();
-                    if (!levelStr.isEmpty()) p.setLevel(Integer.parseInt(levelStr));
+                    if (!levelStr.isEmpty()) {
+                        try {
+                            p.setLevel(Integer.parseInt(levelStr));
+                        } catch (NumberFormatException e) {
+                            System.out.println("Invalid level, keeping original.");
+                        }
+                    }
                     System.out.print("New Win Rate (0 to keep): ");
                     String wrStr = scanner.nextLine();
-                    if (!wrStr.isEmpty()) p.setWinRate(Double.parseDouble(wrStr));
+                    if (!wrStr.isEmpty()) {
+                        try {
+                            p.setWinRate(Double.parseDouble(wrStr));
+                        } catch (NumberFormatException e) {
+                            System.out.println("Invalid win rate, keeping original.");
+                        }
+                    }
                     dataManager.updatePlayer(p);
                     System.out.println("Player updated.");
                 }

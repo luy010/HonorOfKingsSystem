@@ -58,8 +58,8 @@ public class GameDataManager {
         FileStorageService storage = new FileStorageService();
         if (storage.loadAllData(this)) {
             System.out.println("Data loaded from CSV files.");
-            calculateEquipmentUsage(); // 加载数据后重新计算装备使用次数
-            saveData(); // 保存更新后的装备使用次数
+            calculateEquipmentUsage(); // Recalculate equipment usage after loading data
+            saveData(); // Save updated equipment usage
         } else {
             System.out.println("No saved data found. Initializing with default dataset...");
             // Use DataInitializer
@@ -80,7 +80,7 @@ public class GameDataManager {
             if (!allEquips.isEmpty()) {
                 for (int i = 0; i < allHeroes.size(); i++) {
                     Hero hero = allHeroes.get(i);
-                    // 给每个英雄分配不同的装备组合，使用循环索引
+                    // Assign different equipment combinations to each hero, use circular index
                     List<Equipment> assigned = new ArrayList<>();
                     int startIndex = i * 2 % allEquips.size();
                     int endIndex = (startIndex + 2) % allEquips.size();
@@ -93,7 +93,7 @@ public class GameDataManager {
                     hero.setCompatibleEquipment(assigned);
                 }
             }
-            calculateEquipmentUsage(); // 计算装备使用次数
+            calculateEquipmentUsage(); // Calculate equipment usage
             // Save the initial data to files
             try {
                 storage.saveAllData(this);
@@ -115,7 +115,7 @@ public class GameDataManager {
         // ========== Player CRUD ==========
     public void addPlayer(Player p) { 
         players.put(p.getId(), p); 
-        saveData();   // 每次添加后自动保存到 CSV
+        saveData();   // Auto save to CSV after each add
     }
     public void removePlayer(String id) { 
         players.remove(id); 
@@ -182,17 +182,17 @@ public class GameDataManager {
         saveData(); 
     }
 
-    // 计算装备使用次数
+    // Calculate equipment usage count
     public void calculateEquipmentUsage() {
-        // 先重置所有装备使用次数为0
+        // First reset all equipment usage counts to 0
         for (Equipment e : equipments.values()) {
             e.setUsageCount(0);
         }
         
-        // 遍历所有比赛，统计英雄出场次数
+        // Iterate all matches, count hero appearances
         for (MatchRecord match : matches.values()) {
             for (Hero hero : match.getHeroPicks().values()) {
-                // 英雄出场一次，其兼容装备的使用次数各加1
+                // For each hero appearance, increment usage count of all compatible equipment by 1
                 for (Equipment e : hero.getCompatibleEquipment()) {
                     e.setUsageCount(e.getUsageCount() + 1);
                 }

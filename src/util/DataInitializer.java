@@ -80,7 +80,7 @@ public class DataInitializer {
         List<MatchRecord> matches = new ArrayList<>();
         int matchIndex = 1;
         
-        // 确保所有英雄都有出场机会
+        // Ensure all heroes have a chance to appear
         for (int i = 0; i < heroes.size(); i++) {
             Map<Player, Hero> picks = new HashMap<>();
             int playerIndex = i % players.size();
@@ -94,7 +94,7 @@ public class DataInitializer {
             matchIndex++;
         }
         
-        // 添加更多比赛以增加使用次数
+        // Add more matches to increase usage count
         for (int i = 0; i < 5; i++) {
             Map<Player, Hero> picks = new HashMap<>();
             for (int j = 0; j < Math.min(3, players.size()); j++) {

@@ -40,6 +40,16 @@ public class ConsoleMenu {
             }
         }
     }
+    
+    private int readIntInRange(String prompt, int min, int max) {
+        while (true) {
+            int value = readInt(prompt);
+            if (value >= min && value <= max) {
+                return value;
+            }
+            System.out.println("Invalid input. Please enter a number between " + min + " and " + max + ".");
+        }
+    }
 
     private double readDouble(String prompt) {
         while (true) {
@@ -49,6 +59,16 @@ public class ConsoleMenu {
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a valid number.");
             }
+        }
+    }
+    
+    private double readDoubleInRange(String prompt, double min, double max) {
+        while (true) {
+            double value = readDouble(prompt);
+            if (value >= min && value <= max) {
+                return value;
+            }
+            System.out.println("Invalid input. Please enter a number between " + min + " and " + max + ".");
         }
     }
 
@@ -171,8 +191,8 @@ public class ConsoleMenu {
                     String name = scanner.nextLine();
                     System.out.print("Enter Password: ");
                     String pwd = scanner.nextLine();
-                    int level = readInt("Enter Level (1-30): ");
-                    double wr = readDouble("Enter Win Rate (0.0-1.0): ");
+                    int level = readIntInRange("Enter Level (1-30): ", 1, 30);
+                    double wr = readDoubleInRange("Enter Win Rate (0.0-1.0): ", 0.0, 1.0);
                     Player newPlayer = new Player(id, name, pwd, "Player", level, wr, new ArrayList<>());
                     dataManager.addPlayer(newPlayer);
                     System.out.println("Player added successfully.");
@@ -359,11 +379,77 @@ public class ConsoleMenu {
     }
 
     private void manageTeams() {
-        System.out.println("Manage Teams - coming soon.");
+        GameDataManager dataManager = GameDataManager.getInstance();
+        while (true) {
+            System.out.println("\n--- Manage Teams ---");
+            System.out.println("1. List all teams");
+            System.out.println("2. Add new team");
+            System.out.println("3. Delete team");
+            System.out.println("4. Back");
+            int choice = readInt("Choice: ");
+            switch (choice) {
+                case 1 -> {
+                    System.out.println("\nTeam List:");
+                    for (Team t : dataManager.getTeams().values()) {
+                        System.out.println("ID: " + t.getTeamId() + ", Total matches: " + t.getTotalMatches() + ", Win rate: " + t.getWinRate());
+                        System.out.print("  Members: ");
+                        for (Player p : t.getMembers()) {
+                            System.out.print(p.getName() + " ");
+                        }
+                        System.out.println();
+                    }
+                }
+                case 2 -> {
+                    System.out.print("Enter Team ID: ");
+                    String id = scanner.nextLine();
+                    int totalMatches = readIntInRange("Enter Total Matches (>= 0): ", 0, Integer.MAX_VALUE);
+                    double winRate = readDoubleInRange("Enter Win Rate (0.0-1.0): ", 0.0, 1.0);
+                    Team newTeam = new Team(id, new ArrayList<>(), totalMatches, winRate);
+                    dataManager.addTeam(newTeam);
+                    System.out.println("Team added successfully.");
+                }
+                case 3 -> {
+                    System.out.print("Enter Team ID to delete: ");
+                    String id = scanner.nextLine();
+                    dataManager.removeTeam(id);
+                    System.out.println("Team deleted.");
+                }
+                case 4 -> { return; }
+                default -> System.out.println("Invalid choice.");
+            }
+        }
     }
 
     private void manageMatches() {
-        System.out.println("Manage Match Records - coming soon.");
+        GameDataManager dataManager = GameDataManager.getInstance();
+        while (true) {
+            System.out.println("\n--- Manage Match Records ---");
+            System.out.println("1. List all matches");
+            System.out.println("2. Delete match");
+            System.out.println("3. Back");
+            int choice = readInt("Choice: ");
+            switch (choice) {
+                case 1 -> {
+                    System.out.println("\nMatch List:");
+                    for (MatchRecord m : dataManager.getMatches().values()) {
+                        System.out.println("Match " + m.getMatchId() + " on " + m.getDate() + " Result: " + m.getResult());
+                        System.out.print("  Heroes picked: ");
+                        for (Hero h : m.getHeroPicks().values()) {
+                            System.out.print(h.getHeroName() + " ");
+                        }
+                        System.out.println();
+                    }
+                }
+                case 2 -> {
+                    System.out.print("Enter Match ID to delete: ");
+                    String id = scanner.nextLine();
+                    dataManager.removeMatch(id);
+                    System.out.println("Match deleted.");
+                }
+                case 3 -> { return; }
+                default -> System.out.println("Invalid choice.");
+            }
+        }
     }
 
     // ----- The following methods are for features (no changes needed) -----
@@ -410,6 +496,12 @@ public class ConsoleMenu {
         for (Equipment e : h.getCompatibleEquipment()) {
             System.out.println("  " + e.getEquipName());
         }
+        System.out.println("\nPlayers who own this hero:");
+        for (Player p : GameDataManager.getInstance().getPlayers().values()) {
+            if (p.getOwnedHeroes().contains(h)) {
+                System.out.println("  " + p.getName());
+            }
+        }
     }
 
     private void equipmentStats() {
@@ -432,8 +524,27 @@ public class ConsoleMenu {
         if (matches.isEmpty()) {
             System.out.println("No matches found.");
         } else {
+            System.out.println("\nMatch history for " + p.getName() + ":");
             for (MatchRecord m : matches) {
                 System.out.println("Match " + m.getMatchId() + " on " + m.getDate() + " Result: " + m.getResult());
+            }
+            
+            // Calculate hero pick rate for this player
+            Map<Hero, Integer> pickCounts = new HashMap<>();
+            int totalMatches = matches.size();
+            for (MatchRecord m : matches) {
+                Hero hero = m.getHeroPicks().get(p);
+                if (hero != null) {
+                    pickCounts.put(hero, pickCounts.getOrDefault(hero, 0) + 1);
+                }
+            }
+            
+            System.out.println("\nHero pick rate for " + p.getName() + ":");
+            for (Map.Entry<Hero, Integer> entry : pickCounts.entrySet()) {
+                Hero hero = entry.getKey();
+                int count = entry.getValue();
+                double rate = (totalMatches > 0) ? ((double) count / totalMatches) * 100 : 0.0;
+                System.out.println("  " + hero.getHeroName() + ": " + count + " times (" + String.format("%.1f", rate) + "%)");
             }
         }
     }

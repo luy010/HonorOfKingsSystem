@@ -11,11 +11,11 @@ A Java-based information management system for Honor of Kings, supporting manage
 ### Query Features
 - **Player Lookup** - Search players by name
 - **Team Overview** - View team members, average level, win rate
-- **Hero Details** - View hero information and compatible equipment
-- **Equipment Statistics** - Equipment usage count ranking
-- **Match History** - Player/team match records
+- **Hero Details** - View hero information, compatible equipment, and players who own it
+- **Equipment Statistics** - Equipment usage count ranking, sorted by usage count descending
+- **Match History** - Player/team match records with hero pick rate statistics
 - **Hero Pick Rate** - Hero selection frequency statistics
-- **Leaderboard** - Top 10 player ranking (win rate primary, level secondary)
+- **Leaderboard** - Top 10 player ranking (win rate primary, level secondary. Tie-breaking: if win rates are equal, sort by level descending)
 
 ### Management Features (Admin Only)
 - **Player Management** - CRUD operations for players

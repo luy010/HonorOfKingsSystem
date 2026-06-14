@@ -66,7 +66,7 @@
 ## Prompt 08
 - **Date & Time:** 2026-06-14 14:00
 - **AI Tool/Model:** Trae Assistant
-- **Agent Role:** Trae Assistant
+- **Agent Role:** Implementation Agent
 - **Related Commit:** 35ea1dc
 - **My Prompt:** "list players, table is not aligned"
 - **AI Response Summary:** Modified ConsoleMenu.java to use fixed-width formatting instead of tab characters for better alignment.
@@ -75,7 +75,7 @@
 ## Prompt 09
 - **Date & Time:** 2026-06-14 14:15
 - **AI Tool/Model:** Trae Assistant
-- **Agent Role:** Trae Assistant
+- **Agent Role:** Implementation Agent
 - **Related Commit:** 35ea1dc
 - **My Prompt:** "equipment usage count always shows zero, fix it"
 - **AI Response Summary:** First analyzed the issue, then added calculateEquipmentUsage() method in GameDataManager to compute usage based on hero appearances in matches, modified DataInitializer.initMatches() to ensure all heroes appear in matches.
@@ -84,7 +84,7 @@
 ## Prompt 10
 - **Date & Time:** 2026-06-14 15:00
 - **AI Tool/Model:** Trae Assistant
-- **Agent Role:** Trae Assistant
+- **Agent Role:** Implementation Agent
 - **Related Commit:** a9716f2
 - **My Prompt:** "Add at least 1 [Human] commit (to reach 4 total); can add input exception handling (try-catch) as [Human] commit. Add at least 2 [AI-Implementation] commits; implement hero pick rate statistics (medium difficulty); add simple Admin management for Hero and Equipment (list + delete); fix input exception handling (avoid program crash); complete Admin data management (at least CRUD for Hero and Equipment); unify role names in AI evidence; supplement specific commit hashes in agent-log.md; explain ranking formula and tie handling in plan.md; expand reflection.md"
 - **AI Response Summary:** Implemented all requested features step by step, used TODO list to track progress, made multiple commits with proper prefixes, updated all documentation files.

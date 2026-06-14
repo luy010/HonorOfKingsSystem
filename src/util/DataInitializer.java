@@ -28,28 +28,27 @@ public class DataInitializer {
 
  public static List<Equipment> initEquipment() {
     List<Equipment> list = new ArrayList<>();
-    Random rand = new Random();  
     
-    list.add(new Equipment("E01", "Broken Army", rand.nextInt(100) + 1, 100));
-    list.add(new Equipment("E02", "Endless Blade", rand.nextInt(100) + 1, 80));
-    list.add(new Equipment("E03", "Trinity Force", rand.nextInt(100) + 1, 70));
-    list.add(new Equipment("E04", "Shadow Axe", rand.nextInt(100) + 1, 65));
-    list.add(new Equipment("E05", "Mace of Annihilation", rand.nextInt(100) + 1, 60));
-    list.add(new Equipment("E06", "Vampire Blade", rand.nextInt(100) + 1, 50));
-    list.add(new Equipment("E07", "Lightning Dagger", rand.nextInt(100) + 1, 45));
-    list.add(new Equipment("E08", "Shadow Blade", rand.nextInt(100) + 1, 45));
-    list.add(new Equipment("E09", "Endless Pain", rand.nextInt(100) + 1, 55));
-    list.add(new Equipment("E10", "Cursed Blade", rand.nextInt(100) + 1, 40));
-    list.add(new Equipment("E11", "Icebound Gauntlet", rand.nextInt(100) + 1, 35));
-    list.add(new Equipment("E12", "Frost Storm", rand.nextInt(100) + 1, 30));
-    list.add(new Equipment("E13", "Witch's Cloak", rand.nextInt(100) + 1, 30));
-    list.add(new Equipment("E14", "Ominous Omen", rand.nextInt(100) + 1, 30));
-    list.add(new Equipment("E15", "Overlord's Armor", rand.nextInt(100) + 1, 25));
-    list.add(new Equipment("E16", "Guardian's Shelter", rand.nextInt(100) + 1, 20));
-    list.add(new Equipment("E17", "Lotus Cloak", rand.nextInt(100) + 1, 30));
-    list.add(new Equipment("E18", "Thornmail", rand.nextInt(100) + 1, 35));
-    list.add(new Equipment("E19", "Raging Armor", rand.nextInt(100) + 1, 40));
-    list.add(new Equipment("E20", "Pure Sky", rand.nextInt(100) + 1, 45));
+    list.add(new Equipment("E01", "Broken Army", 0, 100));
+    list.add(new Equipment("E02", "Endless Blade", 0, 80));
+    list.add(new Equipment("E03", "Trinity Force", 0, 70));
+    list.add(new Equipment("E04", "Shadow Axe", 0, 65));
+    list.add(new Equipment("E05", "Mace of Annihilation", 0, 60));
+    list.add(new Equipment("E06", "Vampire Blade", 0, 50));
+    list.add(new Equipment("E07", "Lightning Dagger", 0, 45));
+    list.add(new Equipment("E08", "Shadow Blade", 0, 45));
+    list.add(new Equipment("E09", "Endless Pain", 0, 55));
+    list.add(new Equipment("E10", "Cursed Blade", 0, 40));
+    list.add(new Equipment("E11", "Icebound Gauntlet", 0, 35));
+    list.add(new Equipment("E12", "Frost Storm", 0, 30));
+    list.add(new Equipment("E13", "Witch's Cloak", 0, 30));
+    list.add(new Equipment("E14", "Ominous Omen", 0, 30));
+    list.add(new Equipment("E15", "Overlord's Armor", 0, 25));
+    list.add(new Equipment("E16", "Guardian's Shelter", 0, 20));
+    list.add(new Equipment("E17", "Lotus Cloak", 0, 30));
+    list.add(new Equipment("E18", "Thornmail", 0, 35));
+    list.add(new Equipment("E19", "Raging Armor", 0, 40));
+    list.add(new Equipment("E20", "Pure Sky", 0, 45));
     
     return list;
 }
@@ -79,26 +78,35 @@ public class DataInitializer {
 
     public static List<MatchRecord> initMatches(List<Team> teams, List<Player> players, List<Hero> heroes) {
         List<MatchRecord> matches = new ArrayList<>();
-        Map<Player, Hero> picks1 = new HashMap<>();
-        picks1.put(players.get(0), heroes.get(0));
-        picks1.put(players.get(1), heroes.get(1));
-        matches.add(new MatchRecord("M01", teams.get(0), teams.get(1), LocalDate.of(2026, 5, 1), MatchResult.WIN, picks1));
-
-        Map<Player, Hero> picks2 = new HashMap<>();
-        picks2.put(players.get(3), heroes.get(2));
-        picks2.put(players.get(4), heroes.get(3));
-        matches.add(new MatchRecord("M02", teams.get(1), teams.get(2), LocalDate.of(2026, 5, 2), MatchResult.LOSS, picks2));
-
-        Map<Player, Hero> picks3 = new HashMap<>();
-        picks3.put(players.get(6), heroes.get(4));
-        picks3.put(players.get(7), heroes.get(5));
-        matches.add(new MatchRecord("M03", teams.get(2), teams.get(0), LocalDate.of(2026, 5, 3), MatchResult.WIN, picks3));
-
-        for (int i = 4; i <= 10; i++) {
+        int matchIndex = 1;
+        
+        // 确保所有英雄都有出场机会
+        for (int i = 0; i < heroes.size(); i++) {
             Map<Player, Hero> picks = new HashMap<>();
-            picks.put(players.get(i % players.size()), heroes.get(i % heroes.size()));
-            matches.add(new MatchRecord("M0" + i, teams.get(i % teams.size()), teams.get((i+1) % teams.size()),
-                    LocalDate.of(2026, 5, i), MatchResult.WIN, picks));
+            int playerIndex = i % players.size();
+            picks.put(players.get(playerIndex), heroes.get(i));
+            
+            matches.add(new MatchRecord("M" + String.format("%02d", matchIndex), 
+                teams.get(matchIndex % teams.size()), 
+                teams.get((matchIndex + 1) % teams.size()), 
+                LocalDate.of(2026, 5, matchIndex), 
+                MatchResult.WIN, picks));
+            matchIndex++;
+        }
+        
+        // 添加更多比赛以增加使用次数
+        for (int i = 0; i < 5; i++) {
+            Map<Player, Hero> picks = new HashMap<>();
+            for (int j = 0; j < Math.min(3, players.size()); j++) {
+                int heroIndex = (i + j) % heroes.size();
+                picks.put(players.get(j), heroes.get(heroIndex));
+            }
+            matches.add(new MatchRecord("M" + String.format("%02d", matchIndex), 
+                teams.get(matchIndex % teams.size()), 
+                teams.get((matchIndex + 1) % teams.size()), 
+                LocalDate.of(2026, 5, matchIndex), 
+                MatchResult.WIN, picks));
+            matchIndex++;
         }
         return matches;
     }

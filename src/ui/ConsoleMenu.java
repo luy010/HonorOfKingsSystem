@@ -79,8 +79,9 @@ public class ConsoleMenu {
         System.out.println("4. Equipment Statistics");
         System.out.println("5. Match History");
         System.out.println("6. Leaderboard");
-        System.out.println("7. Data Management");
-        System.out.println("8. Logout");
+        System.out.println("7. Hero Pick Rate Ranking");
+        System.out.println("8. Data Management");
+        System.out.println("9. Logout");
         int choice = readInt("Choice: ");
         switch (choice) {
             case 1 -> playerLookup();
@@ -89,8 +90,9 @@ public class ConsoleMenu {
             case 4 -> equipmentStats();
             case 5 -> matchHistory();
             case 6 -> showLeaderboard();
-            case 7 -> showDataManagementMenu();
-            case 8 -> authService.logout();
+            case 7 -> showHeroPickRateRanking();
+            case 8 -> showDataManagementMenu();
+            case 9 -> authService.logout();
             default -> System.out.println("Invalid choice.");
         }
     }
@@ -104,7 +106,8 @@ public class ConsoleMenu {
         System.out.println("5. Equipment Statistics");
         System.out.println("6. Match History");
         System.out.println("7. Leaderboard");
-        System.out.println("8. Logout");
+        System.out.println("8. Hero Pick Rate Ranking");
+        System.out.println("9. Logout");
         int choice = readInt("Choice: ");
         switch (choice) {
             case 1 -> viewMyInfo(player);
@@ -114,7 +117,8 @@ public class ConsoleMenu {
             case 5 -> equipmentStats();
             case 6 -> matchHistory();
             case 7 -> showLeaderboard();
-            case 8 -> authService.logout();
+            case 8 -> showHeroPickRateRanking();
+            case 9 -> authService.logout();
             default -> System.out.println("Invalid choice.");
         }
     }
@@ -221,14 +225,143 @@ public class ConsoleMenu {
     }
 
     private void manageHeroes() {
-        System.out.println("Manage Heroes - coming soon.");
+        GameDataManager dataManager = GameDataManager.getInstance();
+        while (true) {
+            System.out.println("\n--- Manage Heroes ---");
+            System.out.println("1. List all heroes");
+            System.out.println("2. Add new hero");
+            System.out.println("3. Update hero");
+            System.out.println("4. Delete hero");
+            System.out.println("5. Back");
+            int choice = readInt("Choice: ");
+            switch (choice) {
+                case 1 -> {
+                    System.out.println("\nHero List:");
+                    for (Hero h : dataManager.getHeroes().values()) {
+                        System.out.println("ID: " + h.getHeroId() + ", Name: " + h.getHeroName() + 
+                            ", Type: " + h.getType().getDisplayName() + ", Base ATK: " + h.getBaseATK());
+                    }
+                }
+                case 2 -> {
+                    System.out.print("Enter Hero ID: ");
+                    String id = scanner.nextLine();
+                    System.out.print("Enter Name: ");
+                    String name = scanner.nextLine();
+                    System.out.println("Choose Hero Type:");
+                    int i = 1;
+                    for (HeroType type : HeroType.values()) {
+                        System.out.println(i + ". " + type.getDisplayName());
+                        i++;
+                    }
+                    int typeChoice = readInt("Choice: ") - 1;
+                    HeroType type = HeroType.values()[typeChoice % HeroType.values().length];
+                    int baseATK = readInt("Enter Base ATK: ");
+                    Hero newHero = new Hero(id, name, type, baseATK, new ArrayList<>());
+                    dataManager.addHero(newHero);
+                    System.out.println("Hero added successfully.");
+                }
+                case 3 -> {
+                    System.out.print("Enter Hero ID to update: ");
+                    String id = scanner.nextLine();
+                    Hero h = dataManager.getHeroes().get(id);
+                    if (h == null) {
+                        System.out.println("Hero not found.");
+                        break;
+                    }
+                    System.out.print("New Name (leave empty to keep): ");
+                    String newName = scanner.nextLine();
+                    if (!newName.isEmpty()) h.setHeroName(newName);
+                    System.out.print("New Base ATK (0 to keep): ");
+                    String atkStr = scanner.nextLine();
+                    if (!atkStr.isEmpty()) {
+                        try {
+                            h.setBaseATK(Integer.parseInt(atkStr));
+                        } catch (NumberFormatException e) {
+                            System.out.println("Invalid ATK, keeping original.");
+                        }
+                    }
+                    dataManager.updateHero(h);
+                    System.out.println("Hero updated.");
+                }
+                case 4 -> {
+                    System.out.print("Enter Hero ID to delete: ");
+                    String id = scanner.nextLine();
+                    dataManager.removeHero(id);
+                    System.out.println("Hero deleted.");
+                }
+                case 5 -> { return; }
+                default -> System.out.println("Invalid choice.");
+            }
+        }
     }
+
     private void manageEquipment() {
-        System.out.println("Manage Equipment - coming soon.");
+        GameDataManager dataManager = GameDataManager.getInstance();
+        while (true) {
+            System.out.println("\n--- Manage Equipment ---");
+            System.out.println("1. List all equipment");
+            System.out.println("2. Add new equipment");
+            System.out.println("3. Update equipment");
+            System.out.println("4. Delete equipment");
+            System.out.println("5. Back");
+            int choice = readInt("Choice: ");
+            switch (choice) {
+                case 1 -> {
+                    System.out.println("\nEquipment List:");
+                    for (Equipment e : dataManager.getEquipments().values()) {
+                        System.out.println("ID: " + e.getEquipId() + ", Name: " + e.getEquipName() + 
+                            ", Usage: " + e.getUsageCount() + ", Bonus ATK: " + e.getBonusATK());
+                    }
+                }
+                case 2 -> {
+                    System.out.print("Enter Equipment ID: ");
+                    String id = scanner.nextLine();
+                    System.out.print("Enter Name: ");
+                    String name = scanner.nextLine();
+                    int bonusATK = readInt("Enter Bonus ATK: ");
+                    Equipment newEquip = new Equipment(id, name, 0, bonusATK);
+                    dataManager.addEquipment(newEquip);
+                    System.out.println("Equipment added successfully.");
+                }
+                case 3 -> {
+                    System.out.print("Enter Equipment ID to update: ");
+                    String id = scanner.nextLine();
+                    Equipment e = dataManager.getEquipments().get(id);
+                    if (e == null) {
+                        System.out.println("Equipment not found.");
+                        break;
+                    }
+                    System.out.print("New Name (leave empty to keep): ");
+                    String newName = scanner.nextLine();
+                    if (!newName.isEmpty()) e.setEquipName(newName);
+                    System.out.print("New Bonus ATK (0 to keep): ");
+                    String atkStr = scanner.nextLine();
+                    if (!atkStr.isEmpty()) {
+                        try {
+                            e.setBonusATK(Integer.parseInt(atkStr));
+                        } catch (NumberFormatException ex) {
+                            System.out.println("Invalid ATK, keeping original.");
+                        }
+                    }
+                    dataManager.updateEquipment(e);
+                    System.out.println("Equipment updated.");
+                }
+                case 4 -> {
+                    System.out.print("Enter Equipment ID to delete: ");
+                    String id = scanner.nextLine();
+                    dataManager.removeEquipment(id);
+                    System.out.println("Equipment deleted.");
+                }
+                case 5 -> { return; }
+                default -> System.out.println("Invalid choice.");
+            }
+        }
     }
+
     private void manageTeams() {
         System.out.println("Manage Teams - coming soon.");
     }
+
     private void manageMatches() {
         System.out.println("Manage Match Records - coming soon.");
     }
@@ -310,7 +443,20 @@ public class ConsoleMenu {
         System.out.println("Top 10 players by win rate:");
         int i = 1;
         for (Player p : top) {
-            System.out.println((i++) + ". " + p.getName() + " - Win rate: " + p.getWinRate());
+            System.out.println((i++) + ". " + p.getName() + " - Win rate: " + p.getWinRate() + " (Level: " + p.getLevel() + ")");
+        }
+    }
+
+    private void showHeroPickRateRanking() {
+        var ranking = rankingService.getHeroPickRateRanking();
+        var pickCounts = rankingService.getHeroPickCounts();
+        System.out.println("\nHero Pick Rate Ranking:");
+        int i = 1;
+        for (var entry : ranking) {
+            Hero hero = entry.getKey();
+            double rate = entry.getValue();
+            int count = pickCounts.getOrDefault(hero, 0);
+            System.out.println((i++) + ". " + hero.getHeroName() + " - " + String.format("%.1f", rate) + "% (picked " + count + " times)");
         }
     }
 
@@ -321,21 +467,21 @@ public class ConsoleMenu {
         System.out.println("Level: " + player.getLevel());
         System.out.println("Win Rate: " + player.getWinRate());
         System.out.println("Password: " + player.getPassword()); 
-        System.out.println("\nDo you want to edit your information? (y/n): ");
+        System.out.print("\nDo you want to edit your information? (y/n): ");
         String answer = scanner.nextLine().trim().toLowerCase();
         if (answer.equals("y")) {
             editPlayerInfo(player);
         }
     }
-      private void editPlayerInfo(Player player) {
+
+    private void editPlayerInfo(Player player) {
         System.out.println("\n--- Edit Information ---");
         System.out.println("What do you want to change?");
         System.out.println("1. Name");
         System.out.println("2. Password");
         System.out.println("3. Both");
         System.out.println("4. Cancel");
-        System.out.print("Choice: ");
-        int choice = Integer.parseInt(scanner.nextLine());
+        int choice = readInt("Choice: ");
         switch (choice) {
             case 1 -> {
                 System.out.print("Enter new name: ");
@@ -365,7 +511,6 @@ public class ConsoleMenu {
             case 4 -> { return; }
             default -> System.out.println("Invalid choice.");
         }
-        // After editing, save changes to file
         GameDataManager.getInstance().saveData();
         System.out.println("Changes saved.");
     }

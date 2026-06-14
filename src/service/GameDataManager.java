@@ -3,7 +3,8 @@ package service;
 import model.*;
 import util.DataInitializer;
 import java.util.*;
-
+import java.util.ArrayList;
+import java.util.List;
 public class GameDataManager {
     private static GameDataManager instance;
     private Map<String, Player> players;
@@ -57,6 +58,8 @@ public class GameDataManager {
         FileStorageService storage = new FileStorageService();
         if (storage.loadAllData(this)) {
             System.out.println("Data loaded from CSV files.");
+            calculateEquipmentUsage(); // 加载数据后重新计算装备使用次数
+            saveData(); // 保存更新后的装备使用次数
         } else {
             System.out.println("No saved data found. Initializing with default dataset...");
             // Use DataInitializer
@@ -71,6 +74,26 @@ public class GameDataManager {
             for (Team t : teamList) teams.put(t.getTeamId(), t);
             List<MatchRecord> matchList = DataInitializer.initMatches(teamList, playerList, heroList);
             for (MatchRecord m : matchList) matches.put(m.getMatchId(), m);
+            // After adding heroes to map, assign some compatible equipment
+            List<Equipment> allEquips = new ArrayList<>(equipments.values());
+            List<Hero> allHeroes = new ArrayList<>(heroes.values());
+            if (!allEquips.isEmpty()) {
+                for (int i = 0; i < allHeroes.size(); i++) {
+                    Hero hero = allHeroes.get(i);
+                    // 给每个英雄分配不同的装备组合，使用循环索引
+                    List<Equipment> assigned = new ArrayList<>();
+                    int startIndex = i * 2 % allEquips.size();
+                    int endIndex = (startIndex + 2) % allEquips.size();
+                    if (startIndex < endIndex) {
+                        assigned.addAll(allEquips.subList(startIndex, endIndex));
+                    } else {
+                        assigned.addAll(allEquips.subList(startIndex, allEquips.size()));
+                        assigned.addAll(allEquips.subList(0, endIndex));
+                    }
+                    hero.setCompatibleEquipment(assigned);
+                }
+            }
+            calculateEquipmentUsage(); // 计算装备使用次数
             // Save the initial data to files
             try {
                 storage.saveAllData(this);
@@ -157,5 +180,23 @@ public class GameDataManager {
     public void updateMatch(MatchRecord m) { 
         matches.put(m.getMatchId(), m); 
         saveData(); 
+    }
+
+    // 计算装备使用次数
+    public void calculateEquipmentUsage() {
+        // 先重置所有装备使用次数为0
+        for (Equipment e : equipments.values()) {
+            e.setUsageCount(0);
+        }
+        
+        // 遍历所有比赛，统计英雄出场次数
+        for (MatchRecord match : matches.values()) {
+            for (Hero hero : match.getHeroPicks().values()) {
+                // 英雄出场一次，其兼容装备的使用次数各加1
+                for (Equipment e : hero.getCompatibleEquipment()) {
+                    e.setUsageCount(e.getUsageCount() + 1);
+                }
+            }
+        }
     }
 }

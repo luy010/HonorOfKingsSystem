@@ -1,6 +1,6 @@
 package model;
 
-public class Equipment {
+public class Equipment implements Printable {
     private String equipId;
     private String equipName;
     private int usageCount;
@@ -21,4 +21,9 @@ public class Equipment {
     public void setUsageCount(int usageCount) { this.usageCount = usageCount; }
     public int getBonusATK() { return bonusATK; }
     public void setBonusATK(int bonusATK) { this.bonusATK = bonusATK; }
+
+    @Override
+    public String getPrintableString() {
+        return String.format("[%s] %s - ATK: +%d, Usage: %d", equipId, equipName, bonusATK, usageCount);
+    }
 }

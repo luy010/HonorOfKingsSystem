@@ -3,7 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Hero {
+public class Hero implements Printable {
     private String heroId;
     private String heroName;
     private HeroType type;
@@ -28,4 +28,9 @@ public class Hero {
     public void setBaseATK(int baseATK) { this.baseATK = baseATK; }
     public List<Equipment> getCompatibleEquipment() { return compatibleEquipment; }
     public void setCompatibleEquipment(List<Equipment> compatibleEquipment) { this.compatibleEquipment = compatibleEquipment; }
+
+    @Override
+    public String getPrintableString() {
+        return String.format("[%s] %s (%s) - ATK: %d", heroId, heroName, type.getDisplayName(), baseATK);
+    }
 }

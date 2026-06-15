@@ -89,28 +89,53 @@
 - **Expected Output:** Show equipment list sorted by usage count
 - **Actual Output:** 
 Equipment rank by usage count:
-Pure Sky - usage: 0
-Icebound Gauntlet - usage: 0
+Overlord's Armor - usage: 0
+Trinity Force - usage: 0
 Cursed Blade - usage: 0
 Endless Blade - usage: 0
 Witch's Cloak - usage: 0
 Broken Army - usage: 0
-Frost Storm - usage: 0
-Shadow Axe - usage: 0
-Overlord's Armor - usage: 0
-Trinity Force - usage: 0
-Ominous Omen - usage: 0
-Vampire Blade - usage: 0
-Lotus Cloak - usage: 0
-Mace of Annihilation - usage: 0
-Guardian's Shelter - usage: 0
-Shadow Blade - usage: 0
 Raging Armor - usage: 0
 Lightning Dagger - usage: 0
 Thornmail - usage: 0
 Endless Pain - usage: 0
+Lotus Cloak - usage: 0
+Mace of Annihilation - usage: 0
+Pure Sky - usage: 0
+Icebound Gauntlet - usage: 0
+Frost Storm - usage: 0
+Shadow Axe - usage: 0
+Ominous Omen - usage: 0
+Vampire Blade - usage: 0
+Guardian's Shelter - usage: 0
+Shadow Blade - usage: 0
 - **Pass/Fail:** Pass
 - **Bug Found:** All usageCount values are zero, ranking list is arbitrary. Need to assign      non-zero usage counts in DataInitializer.
+## Has been fixed
+- **Actual Output:** 
+Equipment rank by usage count:
+Overlord's Armor - usage: 5
+Trinity Force - usage: 5
+Cursed Blade - usage: 4
+Endless Blade - usage: 4
+Witch's Cloak - usage: 4
+Broken Army - usage: 4
+Raging Armor - usage: 4
+Lightning Dagger - usage: 4
+Thornmail - usage: 4
+Endless Pain - usage: 4
+Lotus Cloak - usage: 3
+Mace of Annihilation - usage: 3
+Pure Sky - usage: 2
+Icebound Gauntlet - usage: 2
+Frost Storm - usage: 2
+Shadow Axe - usage: 2
+Ominous Omen - usage: 1
+Vampire Blade - usage: 1
+Guardian's Shelter - usage: 1
+Shadow Blade - usage: 1
+- **Pass/Fail:** Pass
+- **Bug Found:** None   
 
 ## TC09: Match History
 - **Input:** player name=`Meng Lei`

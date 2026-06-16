@@ -27,6 +27,7 @@ A Java-based information management system for Honor of Kings, supporting manage
 
 - **Java** - Core programming language
 - **OOP** - Object-oriented design (Inheritance, Polymorphism, Encapsulation)
+- **Interface** - `Printable` interface implemented by `Hero` and `Equipment`
 - **Collections Framework** - HashMap, ArrayList
 - **File I/O** - CSV data persistence
 - **Git** - Version control

@@ -22,6 +22,7 @@ Goal: Implement all required features with clean OOP, AI assistance evidence, an
 - **Inheritance**: Player and Admin extend Person
 - **Polymorphism**: Method overriding for displayInfo()
 - **Encapsulation**: Private fields + getters/setters
+- **Interface**: `Printable` interface with `getPrintableString()` method, implemented by `Hero` and `Equipment`
 - **Collections**: HashMap for fast lookup, ArrayList for lists
 - **Exception Handling**: try-catch for file I/O and invalid input
 - **File I/O**: CSV files for persistence
